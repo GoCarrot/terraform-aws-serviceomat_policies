@@ -2,7 +2,7 @@
 
 BUG FIXES:
 
-* `LogAccess` and `ServiceomatBase` also grant on the log group ARN of the service's own log group. From 2027-04-26 AWS no longer honors the `:*` form for log group actions, so `logs:DescribeLogStreams` on that group would have been denied.
+* `LogAccess` and `ServiceomatBase` now also list the ARN of the service's own log group without a trailing `:*`. An AWS Health notice says that from 2027-04-26 group-level actions such as `logs:DescribeLogStreams` need that form. Upgrade before then, or expect `logs:DescribeLogStreams` on that group to be denied. The `:*` ARN stays, for stream-level actions such as `logs:CreateLogStream`.
 
 ## 0.0.6
 
