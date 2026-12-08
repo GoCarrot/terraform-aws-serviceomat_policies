@@ -51,6 +51,7 @@ data "aws_iam_policy_document" "log_access" {
     ]
     resources = [
       "arn:aws:logs:*:*:log-group:/${local.organization_prefix}/server/&{aws:PrincipalTag/Environment}/ancillary/*",
+      "arn:aws:logs:*:*:log-group:/${local.organization_prefix}/server/&{aws:PrincipalTag/Environment}/service/&{aws:PrincipalTag/Service}",
       "arn:aws:logs:*:*:log-group:/${local.organization_prefix}/server/&{aws:PrincipalTag/Environment}/service/&{aws:PrincipalTag/Service}:*",
       "arn:aws:logs:*:*:log-group:/${local.organization_prefix}/server/&{aws:PrincipalTag/Environment}/service/&{aws:PrincipalTag/Service}/*"
     ]
@@ -224,6 +225,7 @@ data "aws_iam_policy_document" "serviceomat-base" {
     ]
     resources = [
       "arn:aws:logs:*:*:log-group:/${local.organization_prefix}/server/&{aws:PrincipalTag/Environment}/ancillary/*",
+      "arn:aws:logs:*:*:log-group:/${local.organization_prefix}/server/&{aws:PrincipalTag/Environment}/service/&{aws:PrincipalTag/Service}",
       "arn:aws:logs:*:*:log-group:/${local.organization_prefix}/server/&{aws:PrincipalTag/Environment}/service/&{aws:PrincipalTag/Service}:*",
       "arn:aws:logs:*:*:log-group:/${local.organization_prefix}/server/&{aws:PrincipalTag/Environment}/service/&{aws:PrincipalTag/Service}/*"
     ]

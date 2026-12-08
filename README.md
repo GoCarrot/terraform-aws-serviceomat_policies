@@ -87,10 +87,10 @@ The `LogAccess` policy grants the following permissions
 -- /{omat_prefix}/server/{iam_role_tags/Environment}/ancillary/\*
 -- /{omat_prefix}/server/{iam_role_tags/Environment}/service/{iam_role_tags/Service}
 -- /{omat_prefix}/server/{iam_role_tags/Environment}/service/{iam_role_tags/Service}/\*
-- logs"PutLogEvents on all log streams in all accounts and regions with the names
+- logs:PutLogEvents on all log streams in all accounts and regions with the names
 -- /{omat_prefix}/server/{iam_role_tags/Environment}/ancillary/\*:{iam_role_tags/Service}.\*
--- /{omat_prefix}/server/{iam_role_tags/Environment}/ancillary/{iam_role_tags/Service}:{iam_role_tags/Service}.\*
--- /{omat_prefix}/server/{iam_role_tags/Environment}/ancillary/{iam_role_tags/Service}/\*:{iam_role_tags/Service}.\*
+-- /{omat_prefix}/server/{iam_role_tags/Environment}/service/{iam_role_tags/Service}:{iam_role_tags/Service}.\*
+-- /{omat_prefix}/server/{iam_role_tags/Environment}/service/{iam_role_tags/Service}/\*:{iam_role_tags/Service}.\*
 - logs:DescribeLogGroups on all log groups in all accounts and regions
 
 For example, given an `omat_prefix` of `myorg`, when this policy is attached to an IAM Role with the tags `Environment=development` and `Service=example`, the policy grants the following permissions
@@ -101,7 +101,7 @@ For example, given an `omat_prefix` of `myorg`, when this policy is attached to 
 - logs:PutLogEvents on all log streams in all accounts and regions with the names
 -- /myorg/server/development/ancillary/\*:example.\*
 -- /myorg/server/development/service/example:example.\*
--- /myorg/server/development/service/example\*:example.\*
+-- /myorg/server/development/service/example/\*:example.\*
 - logs:DescribeLogGroups on all log groups in all accounts and regions
 
 ### ConfigAccess
